@@ -4,10 +4,10 @@ Reads the Oklahoma Tax Commission's Packet OW-2 ("Oklahoma Income Tax
 Withholding Tables") and prints its "Tables for Percentage Method of
 Withholding" (Tables 1-8, single and married) as JSON:
 {period: {single|married: [[overCents, baseCents, rateBasisPoints], ...]}}.
-The tables are never hand-typed.
+The tables are never hand-typed. (2026 and 2027 packets print identical JSON.)
 
     pip install pypdf==5.1.0
-    curl -o ow2.pdf https://oklahoma.gov/content/dam/ok/en/tax/documents/resources/publications/businesses/withholding-tables/WHTables-2026.pdf
+    curl -o ow2.pdf https://oklahoma.gov/content/dam/ok/en/tax/documents/resources/publications/businesses/withholding-tables/WHTables-2027.pdf
     python generate_ok.py ow2.pdf > ok.json
 """
 import json
