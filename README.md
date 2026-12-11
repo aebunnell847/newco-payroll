@@ -174,15 +174,17 @@ resolve. They are never paid twice.
 
 **Federal income tax** (`src/regulatory/federalWithholding.js`) follows
 IRS Publication 15-T's method for automated payroll systems: Worksheet 1A
-plus the Annual Percentage Method tables, for 2025 and 2026.
+plus the Annual Percentage Method tables, for 2025, 2026 and 2027.
 
 - **Where the tables come from.** A script generated them from the IRS
-  documents themselves (the irs.gov HTML edition for 2026, the 2025 PDF);
+  documents themselves (the irs.gov HTML edition for 2026, the 2025 and
+  2027 PDFs);
   nothing was typed by hand.
 - **How the tests check them.**
   - Every bracket's base amount has to follow from the bracket before it.
   - Results have to match the IRS's separately published 2026 weekly
-    wage-bracket table to the dollar, at three wages across all six columns.
+    wage-bracket tables (2026 and 2027) to the dollar, at three wages
+    across all six columns.
 - **Every Form W-4 case is handled.**
   - 2020-or-later forms: filing status, the Step 2 checkbox, Step 3
     credits, and Step 4(a)/(b)/(c).

@@ -59,8 +59,23 @@ describe("Pub 15-T percentage method tables", () => {
     expect(PERCENTAGE_METHOD_TABLES[2025].marriedFilingJointly.step2Checkbox[7]).to.deep.equal([390_800_00, 101_077_25, 3700]);
   });
 
+  it("pins spot values from the 2027 tables (Pub 15-T (2027), Dec 2, 2026)", () => {
+    const t = PERCENTAGE_METHOD_TABLES[2027];
+    expect(t.marriedFilingJointly.standard[1]).to.deep.equal([20_300_00, 0, 1000]);
+    expect(t.marriedFilingJointly.standard[7]).to.deep.equal([813_950_00, 213_290_50, 3700]);
+    expect(t.marriedFilingJointly.step2Checkbox[7]).to.deep.equal([413_425_00, 106_645_25, 3700]);
+    expect(t.single.standard[2]).to.deep.equal([20_800_00, 1_280_00, 1200]);
+    expect(t.single.standard[7]).to.deep.equal([669_375_00, 199_237_75, 3700]);
+    expect(t.single.step2Checkbox[3]).to.deep.equal([34_313_00, 2_993_50, 2200]);
+    expect(t.single.step2Checkbox[7]).to.deep.equal([338_988_00, 99_618_88, 3700]);
+    expect(t.headOfHousehold.standard[1]).to.deep.equal([16_325_00, 0, 1000]);
+    expect(t.headOfHousehold.standard[7]).to.deep.equal([677_675_00, 197_360_00, 3700]);
+    expect(t.headOfHousehold.step2Checkbox[2]).to.deep.equal([21_588_00, 912_50, 1200]);
+    expect(t.headOfHousehold.step2Checkbox[7]).to.deep.equal([343_138_00, 98_680_00, 3700]);
+  });
+
   it("pins Worksheet 1A's line 1g and allowance amounts", () => {
-    for (const y of [2025, 2026]) {
+    for (const y of [2025, 2026, 2027]) {
       expect(WORKSHEET_1A[y].line1gMarriedFilingJointlyCents).to.equal(12_900_00);
       expect(WORKSHEET_1A[y].line1gOtherCents).to.equal(8_600_00);
       expect(WORKSHEET_1A[y].allowanceCents).to.equal(4_300_00);
@@ -99,6 +114,42 @@ describe("matches the IRS's own 2026 weekly Wage Bracket Method table", () => {
           w4: { formYear: 2026, filingStatus, step2Checkbox },
         });
         expect(Math.round(federalCents / 100), `${filingStatus} checkbox=${step2Checkbox}`).to.equal(expected[i]);
+      });
+    });
+  }
+});
+
+describe("matches the IRS's own 2027 weekly Wage Bracket Method table", () => {
+  // From Pub 15-T (2027), dated Dec 2, 2026, Wage Bracket Method Tables for
+  // Manual Payroll Systems with Forms W-4 From 2020 or Later, WEEKLY rows
+  // $700-$710, $990-$1,000 and $1,500-$1,510. Computed by the IRS at each
+  // bracket's midpoint and rounded to whole dollars.
+  // [midpoint wage, MFJ std, MFJ checkbox, HoH std, HoH checkbox, Single std, Single checkbox]
+  const IRS_WEEKLY_2027 = [
+    [705, 7, 41, 23, 52, 41, 67],
+    [995, 36, 76, 55, 96, 76, 131],
+    [1505, 94, 156, 116, 212, 156, 249],
+  ];
+  const columns = [
+    ["marriedFilingJointly", false],
+    ["marriedFilingJointly", true],
+    ["headOfHousehold", false],
+    ["headOfHousehold", true],
+    ["single", false],
+    ["single", true],
+  ];
+  for (const [wage, ...expected] of IRS_WEEKLY_2027) {
+    it(`$${wage}/week, every filing status and checkbox`, () => {
+      columns.forEach(([filingStatus, step2Checkbox], i) => {
+        const { lines } = run({
+          taxYear: 2027,
+          taxableWagesCents: wage * 100,
+          w4: { formYear: 2027, filingStatus, step2Checkbox },
+        });
+        // Round the unrounded per-period amount (line 3c) once, as the IRS
+        // does; rounding federalCents again would double-round (Single
+        // checkbox at $705: $67.497 -> 6750 cents -> $68, IRS prints $67).
+        expect(Math.round(lines.line3c / 100), `${filingStatus} checkbox=${step2Checkbox}`).to.equal(expected[i]);
       });
     });
   }
@@ -175,8 +226,16 @@ describe("Worksheet 1A", () => {
     expect(r.federalCents).to.equal(Math.round(4_201_50 / 52));
   });
 
+  it("uses the 2027 tables for a 2027 pay date", () => {
+    const r = run({ taxYear: 2027 });
+    // $52,000 - $8,600 = $43,400 -> 2027 single: $1,280 + 12% x ($43,400 - $20,800) = $3,992 / 52
+    expect(r.adjustedAnnualWageCents).to.equal(43_400_00);
+    expect(r.lines.line2g).to.equal(3_992_00);
+    expect(r.federalCents).to.equal(Math.round(3_992_00 / 52));
+  });
+
   it("refuses a year with no sourced tables, rather than reusing another year's", () => {
-    expect(() => run({ taxYear: 2027 })).to.throw(/no sourced IRS withholding tables for tax year 2027/);
+    expect(() => run({ taxYear: 2028 })).to.throw(/no sourced IRS withholding tables for tax year 2028/);
   });
 
   it("validates W-4 input", () => {

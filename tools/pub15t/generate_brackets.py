@@ -7,7 +7,11 @@ Reads the IRS's own documents and prints the brackets as JSON
     pip install pypdf==5.1.0
     curl -o p15t.html https://www.irs.gov/publications/p15t            # 2026 edition
     curl -o p15t-2025.pdf https://www.irs.gov/pub/irs-prior/p15t--2025.pdf
-    python generate_brackets.py p15t.html p15t-2025.pdf > brackets.json
+    curl -o p15t-2027.pdf https://www.irs.gov/pub/irs-pdf/p15t.pdf      # 2027 edition (Dec 2, 2026)
+    python generate_brackets.py p15t.html p15t-2025.pdf p15t-2027.pdf > brackets.json
+
+(After the IRS posts the 2028 edition, the 2027 one moves to
+https://www.irs.gov/pub/irs-prior/p15t--2027.pdf.)
 
 Compare its output with the arrays in federalWithholding.js; for a new
 year, point it at that year's edition and add the year to the code.
@@ -67,27 +71,45 @@ y2026 = {}
 for st, g in zip(STATUSES, groups):
     y2026[st] = dict(zip(("standard", "step2Checkbox"), rows_to_sched(g)))
 
-# ---- 2025 from the PDF edition
-reader = PdfReader(sys.argv[2])
-page = next(pg.extract_text() for pg in reader.pages if '2025 Percentage Method Tables for Automated' in (pg.extract_text() or '') and 'Married Filing Jointly' in (pg.extract_text() or ''))
-groups, cur = [], None
-for line in page.splitlines():
-    line = line.strip()
-    if line.startswith(('Married Filing Jointly', 'Single or Married Filing Separately', 'Head of Household')):
-        cur = []; groups.append(cur); continue
-    if cur is not None and line.startswith('$'):
-        toks = line.split()
-        # top bracket rows have no "But less than" cell: 8 tokens -> insert blanks
-        if len(toks) == 8:
-            toks = toks[:1] + [''] + toks[1:5] + [''] + toks[5:]
-        assert len(toks) == 10, line
-        cur.append(toks)
-y2025 = {}
-for st, g in zip(STATUSES, groups):
-    y2025[st] = dict(zip(("standard", "step2Checkbox"), rows_to_sched(g)))
+# ---- PDF editions (2025, 2027)
+def from_pdf(path, year):
+    reader = PdfReader(path)
+    texts = [pg.extract_text() or '' for pg in reader.pages]
+    cover = texts[0]
+    assert f'For use in {year}' in cover, f'{path} is not the {year} edition'
+    if 'MUST be removed before printing' in cover:
+        # The 2027 file at irs.gov/pub/irs-pdf carries the printer's proof
+        # slug at the top of each page; it is page furniture, not table data.
+        print(f'note: {year} PDF carries a typesetter proof slug on each page; ignored', file=sys.stderr)
+    page = next(t for t in texts if f'{year} Percentage Method Tables for Automated' in t and 'Married Filing Jointly' in t)
+    groups, cur = [], None
+    for line in page.splitlines():
+        line = line.strip()
+        if line.startswith(('Married Filing Jointly', 'Single or Married Filing Separately', 'Head of Household')):
+            cur = []; groups.append(cur); continue
+        if cur is not None and line.startswith('$'):
+            toks = line.split()
+            # top bracket rows have no "But less than" cell: 8 tokens -> insert blanks
+            if len(toks) == 8:
+                toks = toks[:1] + [''] + toks[1:5] + [''] + toks[5:]
+            assert len(toks) == 10, line
+            cur.append(toks)
+    assert len(groups) == 3, len(groups)
+    out = {}
+    for st, g in zip(STATUSES, groups):
+        out[st] = dict(zip(("standard", "step2Checkbox"), rows_to_sched(g)))
+    return out
 
-for y in (y2025, y2026):
+y2025 = from_pdf(sys.argv[2], 2025)
+y2027 = from_pdf(sys.argv[3], 2027) if len(sys.argv) > 3 else None
+
+for y in filter(None, (y2025, y2026, y2027)):
     for st in STATUSES:
         for k in ("standard", "step2Checkbox"):
-            assert len(y[st][k]) == 8, (st, k, len(y[st][k]))
-print(json.dumps({"2025": y2025, "2026": y2026}))
+            rows = y[st][k]
+            assert len(rows) == 8, (st, k, len(rows))
+            assert [r["rateBp"] for r in rows] == [0, 1000, 1200, 2200, 2400, 3200, 3500, 3700], (st, k)
+            assert all(a["overCents"] < b["overCents"] for a, b in zip(rows, rows[1:])), (st, k)
+out = {"2025": y2025, "2026": y2026}
+if y2027: out["2027"] = y2027
+print(json.dumps(out))
