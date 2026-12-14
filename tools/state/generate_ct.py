@@ -8,8 +8,11 @@ the column whose last upper bound equals the group's lower bound. Never
 hand-typed.
 
     pip install pypdf==5.1.0
-    curl -o tpg211.pdf https://portal.ct.gov/-/media/drs/forms/2025/wth/tpg-211_1225.pdf
+    curl -o tpg211.pdf https://portal.ct.gov/-/media/drs/forms/2026/wth/tpg-211_1226.pdf
     python generate_ct.py tpg211.pdf > ct.json
+
+Editions run: Rev. 12/25 (2026; .../forms/2025/wth/tpg-211_1225.pdf) and
+Rev. 12/26 (2027; the URL above). Both print identical Tables A-E.
 """
 import json
 import re
