@@ -277,7 +277,7 @@ with its own sources and tax years.
 | OK | OW-2 percentage tables (generated, 8 periods) after $1,000 per allowance / periods, rounded to the dollar; OK-W-4 | Gross minus pre-tax 401(k) | Single, no allowances (OAC 710:90-3-3) | 2025, 2026 |
 | OR | 150-206-436 formula: wages - federal tax withheld (capped, phased) - standard deduction, 4.75%-9.9%, $263 per allowance; OR-W-4 | Gross minus pre-tax 401(k) (FAQ 6) | 8% of wages (HB 2119) | 2025, 2026 |
 | PA | Flat 3.07% | **Gross; 401(k) deferrals are taxed** (REV-415) | No certificate exists | 2025, 2026 |
-| RI | 2026 percentage method (generated): $1,000 / periods per exemption, $0 above $290,800 / periods; 3.75%-5.99%; RI W-4 | Gross minus pre-tax 401(k) | Zero exemptions (unstated; flagged) | 2025, 2026 |
+| RI | Percentage method (generated): $1,000 / periods per exemption, $0 above $290,800 (2026) / $300,350 (2027) / periods; 3.75%-5.99%, plus 6.99% over $1M a year in 2027 (1% High-Income Surtax); RI W-4 | Gross minus pre-tax 401(k) | Zero exemptions (unstated; flagged) | 2025, 2026, 2027 |
 | SC | WH-1603F: $5,000 per allowance, 10% standard deduction up to $7,500 (with 1+ allowances), 0% / 3% / 6%; SC W-4 | Gross minus pre-tax 401(k) | Zero allowances (WH-1603) | 2025, 2026 |
 | UT | Pub 14 schedules: 4.45% less a base allowance phased out at 1.3%, whole dollars; federal W-4 status | Gross minus pre-tax 401(k) (Pub 14: IRC 3401(a)) | Single (no W-4) | 2026 (Rev. 4/25 schedules at 4.5% before Jun. 1) |
 | VA | Formula for wages paid after July 1, 2025: $8,750 + $930 / $800 exemptions, 2%-5.75%; VA-4 | Gross minus pre-tax 401(k) (Guide: federal-exempt is VA-exempt) | No exemptions (Guide) | 2026 (deduction sunsets after 2026) |
