@@ -248,7 +248,7 @@ with its own sources and tax years.
 | AZ | Elected % of wages on Form A-4 (0.5%-3.5% or zero) plus extra | Gross minus pre-tax 401(k) (A-4 instructions: federal W-2 box 1) | 2.0% default (A-4 instructions) | 2025, 2026 |
 | CA | EDD Method B, annual method, DE 4 | Gross minus pre-tax 401(k) (EDD DE 231A) | Single, 0 allowances (DE 44) | 2026 |
 | CO | DR 1098 worksheet: 4.40% after an annual allowance; DR 0004 or the federal W-4 | Gross minus pre-tax 401(k) (Wage Withholding Tax Guide) | As a "single" W-4: $5,500 allowance (DR 1098). A pre-2020 W-4 also gets $5,500 (DR 1098 is silent; flagged) | 2026 |
-| CT | TPG-211 calculation rules: Tables A-E by CT-W4 code (generated), no percentage method | Gross minus pre-tax 401(k) (Circular CT) | 6.99% flat, no exemption (Circular CT) | 2025, 2026 |
+| CT | TPG-211 calculation rules: Tables A-E by CT-W4 code (generated), no percentage method | Gross minus pre-tax 401(k) (Circular CT) | 6.99% flat, no exemption (Circular CT) | 2025, 2026, 2027 (TPG-211 Rev. 12/26: unchanged from 2026) |
 | DE | Employer's Guide annualized formula: $3,250 / $6,500 deduction, 0%-6.6%, $110 per exemption credit | Gross minus pre-tax 401(k) | Single, no allowances (Guide 15(a)); a pre-2020 federal W-4's allowances if on file | 2025, 2026 |
 | GA | 2026 Guide percentage method: 4.99% after Table F standard deduction and $5,000 per allowance; G-4 | Gross minus pre-tax 401(k) (Guide, O.C.G.A. 48-7-27) | Single, zero allowances (the Guide also allows using the federal election; flagged) | 2026 (5.19%, $12,000 / $24,000, $4,000 before May 11) |
 | HI | Booklet A annualized method: $1,144 per allowance + $4,350 extra, 1.4%-7.9% | Gross minus pre-tax 401(k) (HRS 235-61) | Single, no allowances (Booklet A) | 2026 |
